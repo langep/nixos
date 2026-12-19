@@ -6,6 +6,10 @@
   ...
 }:
 let
+  # Match desktop displays by their EDID descriptions. Unlike DP-N connector
+  # names, these remain stable when DRM device enumeration changes.
+  desktopPrimary = "desc:Microstep MPG321UX OLED 0x01010101";
+  desktopSecondary = "desc:LG Electronics 32GK850G #ASOWCUSOrrDd";
   monitorsByHost = {
     "thinkpad" = [
       {
@@ -17,13 +21,13 @@ let
     ];
     "desktop" = [
       {
-        output = "DP-4";
+        output = desktopPrimary;
         mode = "3840x2160@239.98Hz";
         position = "0x0";
         scale = 1;
       }
       {
-        output = "DP-5";
+        output = desktopSecondary;
         mode = "2560x1440@144Hz";
         position = "3840x0";
         scale = 1;
@@ -33,12 +37,12 @@ let
   workspacesByHost = {
     "thinkpad" = [ ];
     "desktop" = [
-      { workspace = "1"; monitor = "DP-4"; persistent = true; }
-      { workspace = "2"; monitor = "DP-4"; persistent = true; }
-      { workspace = "3"; monitor = "DP-4"; persistent = true; }
-      { workspace = "4"; monitor = "DP-4"; persistent = true; }
-      { workspace = "5"; monitor = "DP-5"; persistent = true; }
-      { workspace = "6"; monitor = "DP-5"; persistent = true; }
+      { workspace = "1"; monitor = desktopPrimary; persistent = true; }
+      { workspace = "2"; monitor = desktopPrimary; persistent = true; }
+      { workspace = "3"; monitor = desktopPrimary; persistent = true; }
+      { workspace = "4"; monitor = desktopPrimary; persistent = true; }
+      { workspace = "5"; monitor = desktopSecondary; persistent = true; }
+      { workspace = "6"; monitor = desktopSecondary; persistent = true; }
     ];
   };
   monitors = monitorsByHost.${osConfig.networking.hostName} or [ ];
