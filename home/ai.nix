@@ -15,6 +15,7 @@ in
     codex
     inputs.revdiff.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.jq
+    pkgs.t3code
   ];
 
   home.activation.installRevdiffCodexPlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
